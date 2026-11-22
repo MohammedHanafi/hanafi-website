@@ -3,7 +3,6 @@ layout: base.njk
 title: Blog
 description: "Articles by Mohammed Hanafi on education, inspiration and the state of Ghana's education system."
 active: blog
-showCategoryNav: true
 pageHeader: true
 heading: "My blog"
 permalink: "/blog/"
@@ -13,21 +12,23 @@ breadcrumbs:
   - label: "My blog"
 ---{% from "macros.njk" import postCard %}
             <!-- Blog List Start -->
-            <div class="container bg-white pt-5">
-                {% for group in collections.postsByCategory %}
-                <h2 class="h4 font-weight-bold mb-4 px-3{% if not loop.first %} mt-3{% endif %}">{{ group.category }}</h2>
-                <div class="row px-3">
-                    {% for post in group.posts %}
-                    <div class="col-md-6 col-lg-4 mb-4 d-flex">{{ postCard(post, site) }}</div>
-                    {% endfor %}
-                </div>
-                {% else %}
-                <div class="row px-3 pb-5">
-                    <div class="col-12">
+            <div class="container bg-white pt-4 pb-3">
+                <div class="row">
+                    <div class="col-lg-8">
+                        {% for group in collections.postsByCategory %}
+                        <h2 class="h4 font-weight-bold mb-4{% if not loop.first %} mt-3{% endif %}">{{ group.category }}</h2>
+                        <div class="row">
+                            {% for post in group.posts %}
+                            <div class="col-md-6 mb-4 d-flex">{{ postCard(post, site) }}</div>
+                            {% endfor %}
+                        </div>
+                        {% else %}
                         <p class="text-muted m-0">No articles yet. Check back soon.</p>
+                        {% endfor %}
+                    </div>
+                    <div class="col-lg-4">
+                        {% include "sidebar.njk" %}
                     </div>
                 </div>
-                {% endfor %}
-                <div class="pb-3"></div>
             </div>
             <!-- Blog List End -->

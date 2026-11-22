@@ -46,6 +46,8 @@ breadcrumbs:
             <!-- Article Start -->
             <div class="container py-5 px-3 bg-white">
                 <div class="row px-4">
+                    <div class="col-lg-8">
+                    <div class="row">
                     <div class="col-12">
                         {% if image %}
                         {% set heroSrcset = image | imgSrcset %}<img class="post-cover-img post-cover-img-lg" src="{{ image }}"{% if heroSrcset %} srcset="{{ heroSrcset }}" sizes="(min-width: 1200px) 1100px, 100vw"{% endif %} alt="" fetchpriority="high">
@@ -98,6 +100,11 @@ breadcrumbs:
                             <a href="/contact/" class="btn btn-primary mr-2 mb-2">Send a message</a>
                             <a href="/blog/" class="btn btn-outline-primary mb-2">Back to the blog</a>
                         </div>
+                    </div>
+                    </div>
+                    </div>
+                    <div class="col-lg-4">
+                        {% include "sidebar.njk" %}
                     </div>
                 </div>
             </div>

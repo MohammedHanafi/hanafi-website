@@ -106,3 +106,11 @@ On the site, `/lesson-notes/` lists every term with buttons for the classes that
 - Uploaded files are stored in `src/downloads`. Give each file a different name: uploading a file with the same name as an earlier one replaces it.
 - Every download uses your Netlify bandwidth, so keep files small.
 - Until the first note is published the page shows a "coming soon" message and is kept out of Google and the sitemap. Class pages only exist once they have a note.
+
+## Menu, top strip, home page and search
+
+- **Main menu:** edit `src/_data/menu.json`. Each item has a label and a url; an item with `children` becomes a dropdown. The `key` decides which item is highlighted (`cat-` plus the category name for categories, or the page's `active` name).
+- **Top strip and footer links** (About, Contact, Privacy Policy): `src/_data/quicklinks.json`. They also appear at the bottom of the phone menu. The social icons come from `src/_data/site.json`.
+- **Home page:** the newest article is the big featured story, the next two sit beside it, and every category that has articles gets its own block (newest story large, up to three small ones, and a View all link). The order of the blocks is the order in `src/_data/categories.json`.
+- **Sidebar** (home, Blog, category pages and articles): search, an About box and the six newest stories. Edit the About text in `src/_includes/sidebar.njk`.
+- **Search:** `/search/` searches article titles, categories and excerpts in the visitor's browser, using `/search-index.json`, which is rebuilt on every deploy. It is kept out of Google.

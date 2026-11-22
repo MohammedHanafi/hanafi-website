@@ -1,5 +1,6 @@
-{% from "macros.njk" import categoryNav %}
 {% set hideFromSearch = noindex or (notesPage and ((collections.notes | length) == 0)) or (category and ((collections.postsByCategory | postsInCategory(category) | length) == 0)) %}
+{% set activeKey = active %}
+{% if category %}{% set activeKey = "cat-" + (category | slugify) %}{% endif %}
 <!DOCTYPE html>
 <html lang="en" data-ga-id="{{ site.googleAnalyticsId }}">
 <head>
@@ -48,50 +49,66 @@
 <body>
     <a class="sr-only sr-only-focusable skip-link" href="#main">Skip to main content</a>
 
-    <!-- Top profile banner: photo, name, socials, Hire Me — shown on every page -->
+    <!-- Top strip: today's date, quick links, social icons -->
+    <div class="top-strip">
+        <div class="container d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center">
+                <span class="top-strip-date" id="today-date"></span>
+                <nav class="top-strip-links d-none d-md-flex" aria-label="Quick links">
+                    {% for link in quicklinks %}<a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}
+                </nav>
+            </div>
+            <div class="top-strip-social">
+                <a href="{{ site.twitter }}" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="fab fa-twitter"></i></a>
+                <a href="{{ site.facebook }}" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="{{ site.instagram }}" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="{{ site.youtube }}" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </div>
+
     <header class="topbar bg-white">
         <div class="container">
-            <div class="d-flex flex-wrap align-items-center justify-content-between py-3">
-                <div class="d-flex align-items-center topbar-profile mb-2 mb-lg-0">
-                    <a href="/" class="d-inline-block">
-                        <img class="topbar-logo" src="/img/alks-logo-header.png" width="156" height="112" alt="Alks Systems">
-                    </a>
-                    <h1 class="sr-only">Alks Systems</h1>
-                </div>
-                <div class="d-flex flex-wrap align-items-center topbar-actions">
-                    <div class="d-flex flex-wrap topbar-social mr-3 mb-2 mb-lg-0">
-                        <a class="btn btn-outline-primary btn-sm mr-2 mb-2 mb-lg-0" href="{{ site.twitter }}" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="fab fa-twitter"></i></a>
-                        <a class="btn btn-outline-primary btn-sm mr-2 mb-2 mb-lg-0" href="{{ site.facebook }}" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a class="btn btn-outline-primary btn-sm mr-2 mb-2 mb-lg-0" href="{{ site.instagram }}" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a class="btn btn-outline-primary btn-sm mr-2 mb-2 mb-lg-0" href="{{ site.youtube }}" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-                    </div>
-                    <a href="/contact/" class="btn btn-primary">Hire Me</a>
-                </div>
+            <div class="d-flex align-items-center justify-content-between py-3">
+                <a href="/" class="d-inline-block">
+                    <img class="topbar-logo" src="/img/alks-logo-header.png" width="156" height="112" alt="Alks Systems">
+                </a>
+                <h1 class="sr-only">Alks Systems</h1>
+                <a href="/contact/" class="btn btn-primary">Hire Me</a>
             </div>
         </div>
     </header>
 
     <div class="container p-0">
-        <nav class="navbar navbar-expand-lg bg-secondary navbar-dark" aria-label="Main navigation">
+        <nav class="navbar navbar-expand-lg bg-secondary navbar-dark main-nav" aria-label="Main navigation">
             <a href="/" class="navbar-brand d-block d-lg-none">Menu</a>
             <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
                 <div class="navbar-nav m-auto">
-                    <a href="/" class="nav-item nav-link{% if active == 'home' %} active{% endif %}"{% if active == 'home' %} aria-current="page"{% endif %}>Home</a>
-                    <a href="/services/" class="nav-item nav-link{% if active == 'services' %} active{% endif %}"{% if active == 'services' %} aria-current="page"{% endif %}>Services</a>
-                    <a href="/blog/" class="nav-item nav-link{% if active == 'blog' %} active{% endif %}"{% if active == 'blog' %} aria-current="page"{% endif %}>Blog</a>
-                    <a href="/lesson-notes/" class="nav-item nav-link{% if active == 'notes' %} active{% endif %}"{% if active == 'notes' %} aria-current="page"{% endif %}>Lesson Notes</a>
-                    <a href="/videos/" class="nav-item nav-link{% if active == 'videos' %} active{% endif %}"{% if active == 'videos' %} aria-current="page"{% endif %}>Videos</a>
-                    <a href="/contact/" class="nav-item nav-link{% if active == 'contact' %} active{% endif %}"{% if active == 'contact' %} aria-current="page"{% endif %}>Contact</a>
-                    <a href="/about/" class="nav-item nav-link{% if active == 'about' %} active{% endif %}"{% if active == 'about' %} aria-current="page"{% endif %}>About</a>
+                    {% for item in menu %}
+                    {% if item.children %}
+                    {% set groupActive = item.children | hasKey(activeKey) %}
+                    <div class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle{% if groupActive %} active{% endif %}" role="button" aria-haspopup="true" aria-expanded="false" data-menu-toggle>{{ item.label }}</a>
+                        <div class="dropdown-menu">
+                            {% for child in item.children %}
+                            <a class="dropdown-item{% if child.key == activeKey %} active{% endif %}" href="{{ child.url }}"{% if child.key == activeKey %} aria-current="page"{% endif %}>{{ child.label }}</a>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% else %}
+                    <a href="{{ item.url }}" class="nav-item nav-link{% if item.key == activeKey %} active{% endif %}"{% if item.key == activeKey %} aria-current="page"{% endif %}>{{ item.label }}</a>
+                    {% endif %}
+                    {% endfor %}
+                    {% for link in quicklinks %}
+                    <a href="{{ link.url }}" class="nav-item nav-link d-lg-none{% if link.key == active %} active{% endif %}">{{ link.label }}</a>
+                    {% endfor %}
                 </div>
             </div>
         </nav>
     </div>
-
-    {% if showCategoryNav %}{{ categoryNav(categories, category) }}{% endif %}
 
     {% if pageHeader %}
     <div class="container py-5 px-3 bg-primary">
@@ -100,7 +117,7 @@
                 <h2 class="page-title mb-3 mb-md-0 text-white text-uppercase font-weight-bold">{{ heading or title }}</h2>
             </div>
             <div class="col-sm-6 text-center text-md-right">
-                <div class="d-inline-flex pt-2">
+                <div class="d-inline-flex flex-wrap justify-content-center justify-content-md-end pt-2 page-crumbs">
                     {% for crumb in breadcrumbs %}
                         {% if not loop.first %}<h4 class="m-0 text-white px-2">/</h4>{% endif %}
                         {% if crumb.href %}<h4 class="m-0 text-white"><a class="text-white" href="{{ crumb.href }}">{{ crumb.label }}</a></h4>
@@ -121,9 +138,7 @@
             &copy; <span class="js-year">2026</span> <a class="text-white font-weight-bold" href="/">{{ site.name }}</a>. All Rights Reserved. Designed by <a class="text-white font-weight-bold" href="https://alkssystems.com" target="_blank" rel="noopener">Alks-Systems</a>
         </p>
         <p class="m-0 mt-2 footer-links">
-            <a class="text-white" href="/privacy/">Privacy Policy</a>
-            <span class="text-white-50 px-2" aria-hidden="true">|</span>
-            <button type="button" class="footer-link-button" data-consent-open>Cookie settings</button>
+            {% for link in quicklinks %}<a class="text-white" href="{{ link.url }}">{{ link.label }}</a><span class="text-white-50 px-2" aria-hidden="true">|</span>{% endfor %}<button type="button" class="footer-link-button" data-consent-open>Cookie settings</button>
         </p>
     </div>
 
@@ -148,10 +163,12 @@
     <script src="/lib/easing/easing.min.js"></script>
     <script src="/js/main.js"></script>
     <script src="/js/consent.js"></script>
+    <script src="/js/menu.js"></script>
     {% if forms %}<script src="/js/forms.js"></script>{% endif %}
     {% if share %}<script src="/js/share.js"></script>{% endif %}
     {% if videosPage %}<script src="/js/videos.js"></script>{% endif %}
     {% if notesPage %}<script src="/js/notes.js"></script>{% endif %}
+    {% if searchPage %}<script src="/js/search.js"></script>{% endif %}
 
     <!-- Netlify Identity: only needed when you open an invite / confirmation / recovery link
          from an email (those land on a normal page, not /admin). For everyone else the widget

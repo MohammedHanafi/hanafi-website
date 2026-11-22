@@ -1,0 +1,30 @@
+{% from "macros.njk" import thumbRow %}
+<aside class="sidebar-widgets" aria-label="Sidebar">
+    <section class="widget">
+        <h2 class="widget-title">Search</h2>
+        <form action="/search/" method="get" role="search" class="search-form">
+            <label for="sidebar-search" class="sr-only">Search articles</label>
+            <input type="search" id="sidebar-search" name="q" class="form-control" placeholder="Search articles" autocomplete="off">
+            <button type="submit" class="btn btn-primary" aria-label="Search"><i class="fas fa-search" aria-hidden="true"></i></button>
+        </form>
+    </section>
+
+    <section class="widget">
+        <h2 class="widget-title">About</h2>
+        <p class="widget-about">I'm {{ site.name }}, a Frontend Developer, Entrepreneur, Educator, and Youth Development Advocate with a strong interest in technology, innovation, and professional development.</p>
+        <p class="widget-contact">
+            <i class="far fa-envelope" aria-hidden="true"></i> <a href="mailto:{{ site.email }}">{{ site.email }}</a><br>
+            <i class="fas fa-phone-alt" aria-hidden="true"></i> <a href="tel:{{ site.phoneTel }}">{{ site.phone }}</a>
+        </p>
+        <a href="/about/" class="btn btn-outline-primary btn-sm">More about me</a>
+    </section>
+
+    <section class="widget">
+        <h2 class="widget-title">Latest stories</h2>
+        {% for post in collections.posts | limit(6) %}
+        {{ thumbRow(post) }}
+        {% else %}
+        <p class="text-muted mb-0">No stories yet. Check back soon.</p>
+        {% endfor %}
+    </section>
+</aside>

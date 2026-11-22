@@ -1,0 +1,31 @@
+---
+layout: base.njk
+title: Search
+description: "Search articles on this site."
+noindex: true
+searchPage: true
+pageHeader: true
+heading: "Search"
+permalink: "/search/"
+breadcrumbs:
+  - label: "Home"
+    href: "/"
+  - label: "Search"
+---
+            <div class="container bg-white pt-4 pb-4">
+                <div class="row">
+                    <div class="col-lg-8">
+                        <form action="/search/" method="get" role="search" class="search-form search-form-lg" id="searchForm">
+                            <label for="searchInput" class="sr-only">Search articles</label>
+                            <input type="search" id="searchInput" name="q" class="form-control form-control-lg" placeholder="Search articles by title, topic or category" autocomplete="off">
+                            <button type="submit" class="btn btn-primary btn-lg" aria-label="Search"><i class="fas fa-search" aria-hidden="true"></i></button>
+                        </form>
+                        <p id="searchStatus" class="text-muted mt-3 mb-4" aria-live="polite"></p>
+                        <div id="searchResults"></div>
+                        <noscript><p class="text-muted">Search needs JavaScript. You can also browse all articles on the <a href="/blog/">blog page</a>.</p></noscript>
+                    </div>
+                    <div class="col-lg-4">
+                        {% include "sidebar.njk" %}
+                    </div>
+                </div>
+            </div>

@@ -1,0 +1,9 @@
+---
+permalink: /search-index.json
+eleventyExcludeFromCollections: true
+---
+[
+{%- for post in collections.posts %}
+  { "title": {{ post.data.title | jsonSafe | safe }}, "url": {{ post.url | jsonSafe | safe }}, "category": {{ post.data.category | jsonSafe | safe }}, "date": "{{ post.data.date | isoDate }}", "excerpt": {{ post.data.excerpt | jsonSafe | safe }} }{% if not loop.last %},{% endif %}
+{%- endfor %}
+]

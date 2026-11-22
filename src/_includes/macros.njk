@@ -25,16 +25,59 @@
 </article>
 {% endmacro %}
 
-{# Secondary nav row listing post categories, with the current one (if any) highlighted. #}
-{% macro categoryNav(categories, active) %}
-<div class="category-nav">
-    <div class="container">
-        <nav class="category-nav-inner" aria-label="Post categories">
-            <a href="/blog/" class="category-nav-link{% if not active %} active{% endif %}">All</a>
-            {% for cat in categories %}
-            <a href="/category/{{ cat | slugify }}/" class="category-nav-link{% if active == cat %} active{% endif %}">{{ cat }}</a>
-            {% endfor %}
-        </nav>
+{# Big picture story with the title over it. Used for the featured story on the home page.
+   Pass small=true for the smaller versions beside it. #}
+{% macro heroStory(post, small) %}
+{% set srcset = post.data.image | imgSrcset %}
+<article class="hero-story{% if small %} hero-story-small{% endif %}">
+    <a href="{{ post.url }}" class="hero-story-link">
+        {% if post.data.image %}
+        <img class="hero-story-img" src="{{ post.data.image }}"{% if srcset %} srcset="{{ srcset }}" sizes="{% if small %}(min-width: 992px) 380px, 100vw{% else %}(min-width: 992px) 760px, 100vw{% endif %}"{% endif %} alt=""{% if small %} loading="lazy"{% else %} fetchpriority="high"{% endif %}>
+        {% else %}
+        <span class="hero-story-icon" aria-hidden="true"><i class="fas {{ post.data.icon or 'fa-graduation-cap' }}"></i></span>
+        {% endif %}
+        <span class="hero-story-shade" aria-hidden="true"></span>
+        <div class="hero-story-text">
+            <span class="post-card-tag story-tag-inline">{{ post.data.category }}</span>
+            <h2 class="hero-story-title">{{ post.data.title }}</h2>
+            <span class="hero-story-meta">{{ post.data.date | readableDate }}</span>
+        </div>
+    </a>
+</article>
+{% endmacro %}
+
+{# Picture on top, then title, date and a short excerpt. Used for the lead story in each category block. #}
+{% macro storyCard(post) %}
+{% set srcset = post.data.image | imgSrcset %}
+<article class="story-card">
+    <a href="{{ post.url }}" class="story-card-media" tabindex="-1" aria-hidden="true">
+        {% if post.data.image %}
+        <img src="{{ post.data.image }}"{% if srcset %} srcset="{{ srcset }}" sizes="(min-width: 992px) 400px, (min-width: 768px) 50vw, 100vw"{% endif %} alt="" loading="lazy">
+        {% else %}
+        <span class="story-card-icon"><i class="fas {{ post.data.icon or 'fa-graduation-cap' }}"></i></span>
+        {% endif %}
+    </a>
+    <h3 class="story-card-title"><a href="{{ post.url }}">{{ post.data.title }}</a></h3>
+    <p class="story-meta">{{ post.data.date | readableDate }}{% if post.data.author %} &middot; {{ post.data.author }}{% endif %}</p>
+    {% if post.data.excerpt %}<p class="story-card-excerpt">{{ post.data.excerpt }}</p>{% endif %}
+</article>
+{% endmacro %}
+
+{# Small row: thumbnail on the left, category, title and date on the right. Used in lists and the sidebar. #}
+{% macro thumbRow(post) %}
+{% set srcset = post.data.image | imgSrcset %}
+<article class="thumb-row">
+    <a href="{{ post.url }}" class="thumb-row-media" tabindex="-1" aria-hidden="true">
+        {% if post.data.image %}
+        <img src="{{ post.data.image }}"{% if srcset %} srcset="{{ srcset }}" sizes="110px"{% endif %} alt="" loading="lazy" width="110" height="76">
+        {% else %}
+        <span class="thumb-icon"><i class="fas {{ post.data.icon or 'fa-graduation-cap' }}"></i></span>
+        {% endif %}
+    </a>
+    <div class="thumb-row-body">
+        <span class="story-category">{{ post.data.category }}</span>
+        <h3 class="thumb-row-title"><a href="{{ post.url }}">{{ post.data.title }}</a></h3>
+        <span class="story-meta">{{ post.data.date | readableDate }}</span>
     </div>
-</div>
+</article>
 {% endmacro %}

@@ -222,6 +222,16 @@ module.exports = function (eleventyConfig) {
   });
 
   // First N items of a list (used to show the latest few posts on the home page)
+  // Everything after the first N items (used to show "the next stories" after a featured one)
+  eleventyConfig.addFilter("skip", function (list, count) {
+    return (list || []).slice(count);
+  });
+
+  // True if any menu item in the list has this key (used to highlight a dropdown's parent)
+  eleventyConfig.addFilter("hasKey", function (items, key) {
+    return (items || []).some(function (item) { return item.key === key; });
+  });
+
   eleventyConfig.addFilter("limit", function (list, count) {
     return (list || []).slice(0, count);
   });

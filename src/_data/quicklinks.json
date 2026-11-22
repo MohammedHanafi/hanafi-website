@@ -1,0 +1,5 @@
+[
+  { "label": "About", "url": "/about/", "key": "about" },
+  { "label": "Contact", "url": "/contact/", "key": "contact" },
+  { "label": "Privacy Policy", "url": "/privacy/", "key": "privacy" }
+]

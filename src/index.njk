@@ -3,11 +3,10 @@ layout: base.njk
 title: Personal Blog
 description: "Personal blog of Mohammed Hanafi, a frontend developer, entrepreneur, educator and youth development advocate writing about education and inspiring the next generation."
 active: home
-showCategoryNav: true
 forms: true
 permalink: "/"
 ---
-{% from "macros.njk" import postCard %}
+{% from "macros.njk" import heroStory, storyCard, thumbRow %}
             <script type="application/ld+json">
             {
                 "@context": "https://schema.org",
@@ -31,29 +30,58 @@ permalink: "/"
                 ]
             }
             </script>
-            <!-- Latest Articles Start -->
-            <div class="container bg-white pt-5">
-                <div class="px-3">
-                    <h2 class="section-title">Latest Articles</h2>
-                </div>
-                <div class="row px-3">
-                    {% for post in collections.posts | limit(6) %}
-                    <div class="col-md-6 col-lg-4 mb-4 d-flex">{{ postCard(post, site, loop.index0 < 3) }}</div>
-                    {% else %}
-                    <div class="col-12">
-                        <p class="text-muted m-0">No articles published yet. Check back soon.</p>
+            <!-- Home: featured story, then a block per category, with a sidebar -->
+            {% set featured = collections.posts | first %}
+            {% set heroSide = collections.posts | skip(1) | limit(2) %}
+            <div class="container bg-white pt-4 pb-3">
+                {% if featured %}
+                <section class="hero-grid" aria-label="Top stories">
+                    <div class="row">
+                        <div class="{{ 'col-lg-8' if heroSide | length else 'col-12' }} mb-3">{{ heroStory(featured) }}</div>
+                        {% if heroSide | length %}
+                        <div class="col-lg-4 hero-side">
+                            {% for post in heroSide %}<div class="mb-3">{{ heroStory(post, true) }}</div>{% endfor %}
+                        </div>
+                        {% endif %}
                     </div>
-                    {% endfor %}
-                </div>
-                {% if (collections.posts | length) > 6 %}
-                <div class="px-3 pb-4">
-                    <a href="/blog/" class="btn btn-primary">View all articles</a>
-                </div>
-                {% else %}
-                <div class="pb-3"></div>
+                </section>
                 {% endif %}
+
+                <div class="row mt-3">
+                    <div class="col-lg-8">
+                        {% for cat in categories %}
+                        {% set catPosts = collections.postsByCategory | postsInCategory(cat) %}
+                        {% if catPosts | length %}
+                        {% set restPosts = catPosts | skip(1) | limit(3) %}
+                        <section class="cat-block" aria-labelledby="home-cat-{{ cat | slugify }}">
+                            <div class="cat-block-head">
+                                <h2 id="home-cat-{{ cat | slugify }}">{{ cat }}</h2>
+                                <a href="/category/{{ cat | slugify }}/" class="cat-block-more">View all<span class="sr-only"> {{ cat }} stories</span></a>
+                            </div>
+                            <div class="row">
+                                <div class="{{ 'col-md-7' if restPosts | length else 'col-12' }} mb-3">{{ storyCard(catPosts | first) }}</div>
+                                {% if restPosts | length %}
+                                <div class="col-md-5">
+                                    {% for post in restPosts %}{{ thumbRow(post) }}{% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                        </section>
+                        {% endif %}
+                        {% endfor %}
+                        {% if not featured %}
+                        <p class="text-muted">No articles published yet. Check back soon.</p>
+                        {% endif %}
+                        {% if (collections.posts | length) > 6 %}
+                        <p class="mb-3"><a href="/blog/" class="btn btn-primary">View all articles</a></p>
+                        {% endif %}
+                    </div>
+                    <div class="col-lg-4">
+                        {% include "sidebar.njk" %}
+                    </div>
+                </div>
             </div>
-            <!-- Latest Articles End -->
+            <!-- Home End -->
 
             <!-- Subscribe Start -->
             <div class="container py-5 px-4 bg-secondary text-center">
