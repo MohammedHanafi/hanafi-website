@@ -3,10 +3,11 @@ layout: post.njk
 title: GFA and FIFA to Build Five Mini Football Pitches in Ghana
 slug: gfa-fifa-five-mini-football-pitches-ghana
 date: 2026-11-30
+updated: 2026-11-30
 author: Mohammed Hanafi
-category: Education
+category: Sports
 image: /img/uploads/no_translation_136258_sd65qd8qydaz1o36qa7o0toj_no_translation_translation-800x600.webp
-icon: fa-graduation-cap
+icon: fa-bullhorn
 excerpt: The GFA and FIFA will construct five mini football pitches in Greater
   Accra, Eastern, Oti, Volta and Central regions under the FIFA Arena project.
 tags:
