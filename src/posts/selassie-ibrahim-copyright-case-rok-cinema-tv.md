@@ -3,9 +3,10 @@ layout: post.njk
 title: Court Awards Selassie Ibrahim GH¢250,000 Over Unauthorised Broadcast of Film
 slug: selassie-ibrahim-copyright-case-rok-cinema-tv
 date: 2026-11-30
+updated: 2026-11-30
 author: Mohammed Hanafi
 category: Entertainment
-image: /img/uploads/images-4-.jpeg
+image: /img/uploads/images-5-.jpeg
 icon: fa-bullhorn
 excerpt: A High Court in Accra has awarded Selassie Ibrahim GH¢250,000 in
   damages and GH¢40,000 in costs after Rok Cinema TV broadcast her film without
