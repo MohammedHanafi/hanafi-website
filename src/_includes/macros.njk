@@ -1,11 +1,24 @@
 {# One article card, used on both the Home and Blog pages. #}
+{# Small facts about a scholarship: country, study level, funding and deadline. #}
+{% macro scholarshipChips(info) %}
+{% if info and (info.country or info.level or info.funding or info.deadline) %}
+<ul class="chips list-unstyled">
+    {% if info.country %}<li class="chip"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> {{ info.country }}</li>{% endif %}
+    {% if info.level %}<li class="chip"><i class="fas fa-graduation-cap" aria-hidden="true"></i> {{ info.level }}</li>{% endif %}
+    {% if info.funding %}<li class="chip"><i class="fas fa-coins" aria-hidden="true"></i> {{ info.funding }}</li>{% endif %}
+    {% if info.deadline %}<li class="chip chip-deadline" data-deadline="{{ info.deadline | isoDate }}"><i class="far fa-calendar-alt" aria-hidden="true"></i> <span class="chip-deadline-text">Deadline: {{ info.deadline | readableDate }}</span></li>{% endif %}
+</ul>
+{% endif %}
+{% endmacro %}
+
 {% macro postCard(post, site, priority) %}
 {% set authorName = post.data.author or site.name %}
 {% set srcset = post.data.image | imgSrcset %}
-<article class="post-card">
+{% set info = post.data.scholarship %}
+<article class="post-card" data-search="{{ post.data.title }} {{ post.data.excerpt }} {{ post.data.category }} {{ info.country }} {{ info.level }} {{ info.funding }}" data-country="{{ info.country }}" data-level="{{ info.level }}" data-funding="{{ info.funding }}"{% if info and info.deadline %} data-deadline-date="{{ info.deadline | isoDate }}"{% endif %}>
     <div class="post-card-media">
         {% if post.data.image %}
-        <a href="{{ post.url }}" tabindex="-1" aria-hidden="true"><img class="post-cover-img" src="{{ post.data.image }}"{% if srcset %} srcset="{{ srcset }}" sizes="(min-width: 992px) 360px, (min-width: 768px) 50vw, 100vw"{% endif %} alt=""{% if priority %} fetchpriority="high"{% else %} loading="lazy"{% endif %}></a>
+        <a href="{{ post.url }}" tabindex="-1" aria-hidden="true"><img class="post-cover-img" src="{{ post.data.image }}"{% if srcset %} srcset="{{ srcset }}" sizes="(min-width: 992px) 360px, (min-width: 768px) 50vw, 100vw"{% endif %} alt="{{ post.data.imageAlt or '' }}"{% if priority %} fetchpriority="high"{% else %} loading="lazy"{% endif %}></a>
         {% else %}
         <a href="{{ post.url }}" class="post-cover" tabindex="-1" aria-hidden="true"><i class="fas {{ post.data.icon or 'fa-graduation-cap' }}"></i></a>
         {% endif %}
@@ -13,6 +26,7 @@
     </div>
     <div class="post-card-body">
         <h3 class="post-card-title"><a href="{{ post.url }}">{{ post.data.title }}</a></h3>
+        {{ scholarshipChips(info) }}
         <p class="post-card-excerpt">{{ post.data.excerpt }}</p>
         <div class="post-card-footer">
             <img class="post-card-avatar" src="/img/avatar.jpg" width="36" height="36" alt="" loading="lazy">
@@ -32,7 +46,7 @@
 <article class="hero-story{% if small %} hero-story-small{% endif %}">
     <a href="{{ post.url }}" class="hero-story-link">
         {% if post.data.image %}
-        <img class="hero-story-img" src="{{ post.data.image }}"{% if srcset %} srcset="{{ srcset }}" sizes="{% if small %}(min-width: 992px) 380px, 100vw{% else %}(min-width: 992px) 760px, 100vw{% endif %}"{% endif %} alt=""{% if small %} loading="lazy"{% else %} fetchpriority="high"{% endif %}>
+        <img class="hero-story-img" src="{{ post.data.image }}"{% if srcset %} srcset="{{ srcset }}" sizes="{% if small %}(min-width: 992px) 380px, 100vw{% else %}(min-width: 992px) 760px, 100vw{% endif %}"{% endif %} alt="{{ post.data.imageAlt or '' }}"{% if small %} loading="lazy"{% else %} fetchpriority="high"{% endif %}>
         {% else %}
         <span class="hero-story-icon" aria-hidden="true"><i class="fas {{ post.data.icon or 'fa-graduation-cap' }}"></i></span>
         {% endif %}
@@ -52,7 +66,7 @@
 <article class="story-card">
     <a href="{{ post.url }}" class="story-card-media" tabindex="-1" aria-hidden="true">
         {% if post.data.image %}
-        <img src="{{ post.data.image }}"{% if srcset %} srcset="{{ srcset }}" sizes="(min-width: 992px) 400px, (min-width: 768px) 50vw, 100vw"{% endif %} alt="" loading="lazy">
+        <img src="{{ post.data.image }}"{% if srcset %} srcset="{{ srcset }}" sizes="(min-width: 992px) 400px, (min-width: 768px) 50vw, 100vw"{% endif %} alt="{{ post.data.imageAlt or '' }}" loading="lazy">
         {% else %}
         <span class="story-card-icon"><i class="fas {{ post.data.icon or 'fa-graduation-cap' }}"></i></span>
         {% endif %}
@@ -80,4 +94,18 @@
         <span class="story-meta">{{ post.data.date | readableDate }}</span>
     </div>
 </article>
+{% endmacro %}
+
+{# Page numbers under a list of articles. Pass the page object from blogPages / categoryPages. #}
+{% macro pager(item) %}
+{% if item.total > 1 %}
+<nav class="pager" aria-label="More articles">
+    {% if item.prevUrl %}<a class="pager-link" href="{{ item.prevUrl }}" rel="prev">&laquo; Newer</a>{% endif %}
+    {% for page in item.pages %}
+    {% if page.number == item.number %}<span class="pager-link active" aria-current="page">{{ page.number }}</span>
+    {% else %}<a class="pager-link" href="{{ page.url }}">{{ page.number }}</a>{% endif %}
+    {% endfor %}
+    {% if item.nextUrl %}<a class="pager-link" href="{{ item.nextUrl }}" rel="next">Older &raquo;</a>{% endif %}
+</nav>
+{% endif %}
 {% endmacro %}

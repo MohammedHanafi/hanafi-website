@@ -1,7 +1,6 @@
 ---
 layout: base.njk
-title: Personal Blog
-description: "Personal blog of Mohammed Hanafi, a frontend developer, entrepreneur, educator and youth development advocate writing about education and inspiring the next generation."
+title: "Scholarships, Education News and Lesson Notes"
 active: home
 forms: true
 permalink: "/"
@@ -34,6 +33,17 @@ permalink: "/"
             {% set featured = collections.posts | first %}
             {% set heroSide = collections.posts | skip(1) | limit(2) %}
             <div class="container bg-white pt-4 pb-3">
+                <section class="welcome-band" aria-labelledby="welcome-title">
+                    <div class="welcome-band-text">
+                        <h2 id="welcome-title">{{ site.welcomeTitle }}</h2>
+                        <p>{{ site.welcomeText }}</p>
+                    </div>
+                    <div class="welcome-band-actions">
+                        <a href="/category/scholarship/" class="btn btn-light">Browse scholarships</a>
+                        <a href="/lesson-notes/" class="btn btn-outline-light">Lesson notes</a>
+                    </div>
+                </section>
+
                 {% if featured %}
                 <section class="hero-grid" aria-label="Top stories">
                     <div class="row">
@@ -46,6 +56,32 @@ permalink: "/"
                     </div>
                 </section>
                 {% endif %}
+
+                <section class="explore-row" aria-label="Explore the site">
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <a class="explore-tile" href="/lesson-notes/">
+                                <i class="fas fa-book-open" aria-hidden="true"></i>
+                                <span class="explore-title">Lesson Notes</span>
+                                <span class="explore-text">Weekly notes by term, class and subject, ready to download.</span>
+                            </a>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <a class="explore-tile" href="/videos/">
+                                <i class="fab fa-youtube" aria-hidden="true"></i>
+                                <span class="explore-title">Videos</span>
+                                <span class="explore-text">Watch our latest videos without leaving the site.</span>
+                            </a>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <a class="explore-tile" href="/services/">
+                                <i class="fas fa-laptop-code" aria-hidden="true"></i>
+                                <span class="explore-title">Services</span>
+                                <span class="explore-text">Graphic design, websites, school systems and more.</span>
+                            </a>
+                        </div>
+                    </div>
+                </section>
 
                 <div class="row mt-3">
                     <div class="col-lg-8">
@@ -82,21 +118,3 @@ permalink: "/"
                 </div>
             </div>
             <!-- Home End -->
-
-            <!-- Subscribe Start -->
-            <div class="container py-5 px-4 bg-secondary text-center">
-                <h2 class="text-white font-weight-bold">Subscribe to my newsletter</h2>
-                <p class="text-white">Subscribe and get my latest article in your inbox.</p>
-                <form name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="js-form" data-invalid-message="Enter a valid email address." data-success-message="Thanks for subscribing!" novalidate>
-                    <input type="hidden" name="form-name" value="newsletter">
-                    <p class="d-none"><label>Leave this field empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-                    <div class="input-group mx-auto newsletter-group">
-                        <input type="email" name="email" class="form-control" placeholder="Your email" aria-label="Your email" autocomplete="email" required>
-                        <div class="input-group-append">
-                            <button class="btn btn-primary" type="submit">Subscribe</button>
-                        </div>
-                    </div>
-                    <div class="form-feedback newsletter-group mx-auto mt-3 text-left" aria-live="polite"></div>
-                </form>
-            </div>
-            <!-- Subscribe End -->

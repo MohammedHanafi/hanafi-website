@@ -1233,3 +1233,245 @@ body.lightbox-open {
         font-size: 1.05rem;
     }
 }
+
+/* Welcome band and explore tiles (home page) */
+.welcome-band {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    padding: 1.25rem 1.5rem;
+    background: linear-gradient(135deg, #2A4B7C 0%, #202C45 100%);
+    color: #fff;
+}
+
+.welcome-band-text {
+    flex: 1 1 22rem;
+    margin-right: 1.5rem;
+}
+
+.welcome-band h2 {
+    margin: 0 0 .35rem;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #fff;
+}
+
+.welcome-band p {
+    margin: 0;
+    font-size: .95rem;
+    color: rgba(255, 255, 255, .88);
+}
+
+.welcome-band-actions {
+    flex: 0 1 auto;
+    max-width: 100%;
+    margin-top: .75rem;
+}
+
+.welcome-band-actions .btn {
+    margin: .25rem .5rem .25rem 0;
+}
+
+.explore-row {
+    margin-top: 1rem;
+}
+
+.explore-tile {
+    display: block;
+    height: 100%;
+    padding: 1.1rem 1.25rem;
+    background: #f5f7fb;
+    border-left: 4px solid #2A4B7C;
+    color: #202C45;
+    transition: background .2s ease;
+}
+
+.explore-tile:hover {
+    background: #e9eef7;
+    color: #202C45;
+    text-decoration: none;
+}
+
+.explore-tile i {
+    float: left;
+    margin: .15rem .85rem 0 0;
+    font-size: 1.6rem;
+    color: #2A4B7C;
+}
+
+.explore-title {
+    display: block;
+    font-weight: 800;
+}
+
+.explore-text {
+    display: block;
+    font-size: .88rem;
+    color: #6c757d;
+}
+
+/* Footer */
+.site-footer a {
+    color: rgba(255, 255, 255, .8);
+}
+
+.site-footer a:hover {
+    color: #fff;
+}
+
+.footer-title {
+    margin: 0 0 1rem;
+    padding-bottom: .5rem;
+    border-bottom: 2px solid rgba(255, 255, 255, .25);
+    font-size: .95rem;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.footer-text {
+    font-size: .92rem;
+    color: rgba(255, 255, 255, .8);
+}
+
+.footer-label {
+    margin: 1rem 0 .4rem;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, .6);
+}
+
+.footer-list li,
+.footer-social li {
+    margin-bottom: .45rem;
+    font-size: .92rem;
+}
+
+.footer-social i {
+    width: 1.4rem;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, .15);
+    font-size: .88rem;
+}
+
+.footer-bottom .footer-links a {
+    text-decoration: underline;
+}
+
+.site-footer .form-control {
+    border-radius: 0;
+}
+
+/* Scholarship facts, apply button, sources */
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 0 .75rem;
+    padding: 0;
+}
+
+.chip {
+    margin: 0 .4rem .4rem 0;
+    padding: .2rem .6rem;
+    background: #eef2f9;
+    border-radius: 1rem;
+    font-size: .78rem;
+    font-weight: 600;
+    color: #2A4B7C;
+}
+
+.chip i {
+    margin-right: .25rem;
+}
+
+.chip-soon {
+    background: #fff3cd;
+    color: #8a6100;
+}
+
+.chip-closed {
+    background: #f1f1f1;
+    color: #6c757d;
+    text-decoration: line-through;
+}
+
+.article-body ul.chips {
+    margin-bottom: 1rem;
+    padding-left: 0;
+}
+
+.article-body ul.chips li + li {
+    margin-top: 0;
+}
+
+.chip {
+    line-height: 1.5;
+}
+
+.apply-box {
+    margin: 2rem 0;
+    padding: 1rem 1.25rem;
+    background: #eef2f9;
+    border-left: 4px solid #2A4B7C;
+    font-size: .95rem;
+}
+
+.article-sources {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(0, 0, 0, .12);
+    font-size: .93rem;
+}
+
+.article-sources ul {
+    margin: 0;
+    padding-left: 1.25rem;
+}
+
+/* Page numbers and the article filter */
+.post-item[hidden],
+#filterNone[hidden] {
+    display: none !important;
+}
+
+.post-filter {
+    margin-bottom: 1rem;
+    padding: 1rem;
+    background: #f5f7fb;
+    border-left: 4px solid #2A4B7C;
+}
+
+.pager {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: .5rem 0 1.5rem;
+}
+
+.pager-link {
+    min-width: 2.5rem;
+    margin: 0 .35rem .35rem 0;
+    padding: .45rem .8rem;
+    border: 1px solid #2A4B7C;
+    text-align: center;
+    font-weight: 700;
+    color: #2A4B7C;
+}
+
+a.pager-link:hover {
+    background: #2A4B7C;
+    color: #fff;
+    text-decoration: none;
+}
+
+.pager-link.active {
+    background: #2A4B7C;
+    color: #fff;
+}

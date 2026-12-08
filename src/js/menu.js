@@ -9,6 +9,24 @@
         } catch (err) { /* leave it empty */ }
     }
 
+    // The "Menu" button on phones
+    var toggler = document.querySelector("[data-nav-toggle]");
+    var panel = document.getElementById("navbarCollapse");
+    if (toggler && panel) {
+        toggler.addEventListener("click", function () {
+            var open = !panel.classList.contains("show");
+            panel.classList.toggle("show", open);
+            toggler.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape" && panel.classList.contains("show") && !document.querySelector(".main-nav .dropdown.show")) {
+                panel.classList.remove("show");
+                toggler.setAttribute("aria-expanded", "false");
+                toggler.focus();
+            }
+        });
+    }
+
     // Dropdown menus. On large screens they also open on hover or keyboard focus (CSS); this adds tap/click.
     var dropdowns = Array.prototype.slice.call(document.querySelectorAll(".main-nav .dropdown"));
 

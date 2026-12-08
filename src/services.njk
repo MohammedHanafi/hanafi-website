@@ -1,7 +1,8 @@
 ---
 layout: base.njk
 title: Services
-description: "Services offered by Mohammed Hanafi: graphic design, frontend web development, passport and biometric birth certificate application assistance, school management systems, and custom website development."
+servicesPage: true
+description: "Services offered by Alks Systems: graphic design, frontend web development, passport and biometric birth certificate application assistance, school management systems, and custom website development."
 active: services
 pageHeader: true
 heading: "Services"
@@ -24,7 +25,7 @@ breadcrumbs:
                         {% for item in services.items %}
                         {% set waMessage %}Hello, I am interested in your {{ item.title }} service.{% endset %}
                         <div class="service-card">
-                            <button type="button" class="service-toggle" data-toggle="collapse" data-target="#service-{{ loop.index0 }}" aria-expanded="false" aria-controls="service-{{ loop.index0 }}">
+                            <button type="button" class="service-toggle" data-accordion-target="#service-{{ loop.index0 }}" aria-expanded="false" aria-controls="service-{{ loop.index0 }}">
                                 <i class="fas fa-2x {{ item.icon }} text-primary mr-4 service-icon" aria-hidden="true"></i>
                                 <span class="service-text">
                                     <span class="d-block h5 font-weight-bold mb-1">{{ item.title }}</span>
@@ -32,7 +33,7 @@ breadcrumbs:
                                 </span>
                                 <i class="fas fa-chevron-down service-chevron text-primary" aria-hidden="true"></i>
                             </button>
-                            <div id="service-{{ loop.index0 }}" class="collapse" data-parent="#servicesAccordion">
+                            <div id="service-{{ loop.index0 }}" class="collapse">
                                 <div class="service-panel">
                                     {% if item.samples and item.samples.length %}
                                     <h3 class="h6 font-weight-bold mb-3">Samples</h3>

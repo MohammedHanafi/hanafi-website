@@ -7,10 +7,11 @@ ogType: article
 breadcrumbs:
   - label: "Home"
     href: "/"
-  - label: "My blog"
+  - label: "All Articles"
     href: "/blog/"
   - label: "Article"
 ---
+{% from "macros.njk" import scholarshipChips %}
             <script type="application/ld+json">
             {
                 "@context": "https://schema.org",
@@ -26,7 +27,7 @@ breadcrumbs:
                     "logo": { "@type": "ImageObject", "url": "{{ site.siteUrl }}/img/alks-logo.png" }
                 },
                 "mainEntityOfPage": { "@type": "WebPage", "@id": "{{ site.siteUrl }}{{ page.url }}" },
-                "image": ["{{ site.siteUrl }}{{ image or '/img/og-default.jpg' }}"],
+                "image": ["{{ site.siteUrl }}{{ image or (page.fileSlug | shareImage) or '/img/og-default.jpg' }}"],
                 "articleSection": {{ category | jsonSafe | safe }},
                 "inLanguage": "en"{% if tags %},
                 "keywords": {{ tags | join(", ") | jsonSafe | safe }}{% endif %}
@@ -50,7 +51,7 @@ breadcrumbs:
                     <div class="row">
                     <div class="col-12">
                         {% if image %}
-                        {% set heroSrcset = image | imgSrcset %}<img class="post-cover-img post-cover-img-lg" src="{{ image }}"{% if heroSrcset %} srcset="{{ heroSrcset }}" sizes="(min-width: 1200px) 1100px, 100vw"{% endif %} alt="" fetchpriority="high">
+                        {% set heroSrcset = image | imgSrcset %}<img class="post-cover-img post-cover-img-lg" src="{{ image }}"{% if heroSrcset %} srcset="{{ heroSrcset }}" sizes="(min-width: 1200px) 1100px, 100vw"{% endif %} alt="{{ imageAlt or '' }}" fetchpriority="high">
                         {% else %}
                         <div class="post-cover post-cover-lg" aria-hidden="true"><i class="fas {{ icon or 'fa-graduation-cap' }}"></i></div>
                         {% endif %}
@@ -59,7 +60,14 @@ breadcrumbs:
                             <div class="d-flex mb-4 text-muted">
                                 <span class="mr-3"><i class="fa fa-calendar-alt" aria-hidden="true"></i> {{ date | readableDate }}</span>
                                 <span class="mr-3"><i class="fa fa-folder" aria-hidden="true"></i> {{ category }}</span>
+                                {% if updated and (updated | isoDate) != (date | isoDate) %}<span class="mr-3"><i class="fa fa-sync-alt" aria-hidden="true"></i> Updated {{ updated | readableDate }}</span>{% endif %}
                             </div>
+
+                            {{ scholarshipChips(scholarship) }}
+                            {% set applyKind = scholarship.applyUrl | fileKind %}
+                            {% if applyKind == "external" %}
+                            <p class="mb-4"><a class="btn btn-primary btn-lg apply-btn" href="{{ scholarship.applyUrl }}" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt mr-2" aria-hidden="true"></i> Apply / Official link</a></p>
+                            {% endif %}
 
                             {% set videoId = video | youtubeId %}
                             {% if videoId %}
@@ -75,6 +83,25 @@ breadcrumbs:
                             {% endif %}
 
 {{ content | safe }}
+
+                            {% if applyKind == "external" %}
+                            <div class="apply-box">
+                                <strong>Ready to apply?</strong> Always check the details and deadline on the official website.
+                                <a class="btn btn-primary btn-sm ml-md-3 mt-2 mt-md-0" href="{{ scholarship.applyUrl }}" target="_blank" rel="noopener noreferrer">Apply / Official link</a>
+                            </div>
+                            {% endif %}
+
+                            {% if sources and (sources | length) > 0 %}
+                            <section class="article-sources" aria-labelledby="sources-title">
+                                <h3 id="sources-title" class="h6 font-weight-bold">Sources</h3>
+                                <ul>
+                                    {% for source in sources %}
+                                    {% set sourceKind = source.url | fileKind %}
+                                    {% if sourceKind == "external" %}<li><a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.label or source.url }}</a></li>{% endif %}
+                                    {% endfor %}
+                                </ul>
+                            </section>
+                            {% endif %}
                         </article>
                     </div>
                     {% if tags %}

@@ -1,7 +1,7 @@
 ---
 layout: base.njk
 title: Contact
-description: "Contact Mohammed Hanafi. Send a message, ask a question or get in touch about working together."
+description: "Contact Alks Systems. Send a message, ask a question or get in touch about working together."
 active: contact
 forms: true
 pageHeader: true
@@ -35,7 +35,7 @@ breadcrumbs:
                     <div class="contact-form">
                         <form name="contact" id="contactForm" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="js-form" data-success-message="Thank you. Your message has been sent and I will reply as soon as I can." novalidate>
                             <input type="hidden" name="form-name" value="contact">
-                            <p class="d-none"><label>Leave this field empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+                            <p hidden aria-hidden="true" class="d-none"><label>Leave this field empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
                             <div class="form-group">
                                 <label for="name" class="sr-only">Your name</label>
                                 <input type="text" class="form-control" id="name" name="name" placeholder="Your name" required autocomplete="name">

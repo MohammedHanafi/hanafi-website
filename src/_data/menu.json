@@ -1,23 +1,87 @@
 [
-  { "label": "Home", "url": "/", "key": "home" },
+  {
+    "label": "Home",
+    "url": "/",
+    "key": "home"
+  },
   {
     "label": "Education",
     "children": [
-      { "label": "All Education", "url": "/category/education/", "key": "cat-education" },
-      { "label": "Scholarship", "url": "/category/scholarship/", "key": "cat-scholarship" },
-      { "label": "Lesson Notes", "url": "/lesson-notes/", "key": "notes" }
+      {
+        "label": "All Education",
+        "url": "/category/education/",
+        "key": "cat-education"
+      },
+      {
+        "label": "Scholarship",
+        "url": "/category/scholarship/",
+        "key": "cat-scholarship"
+      },
+      {
+        "label": "Lesson Notes",
+        "url": "/lesson-notes/",
+        "key": "notes"
+      }
     ]
   },
-  { "label": "Politics", "url": "/category/politics/", "key": "cat-politics" },
-  { "label": "Sports", "url": "/category/sports/", "key": "cat-sports" },
-  { "label": "Technology", "url": "/category/technology/", "key": "cat-technology" },
-  { "label": "Entertainment", "url": "/category/entertainment/", "key": "cat-entertainment" },
+  {
+    "label": "Politics",
+    "url": "/category/politics/",
+    "key": "cat-politics"
+  },
+  {
+    "label": "Sports",
+    "url": "/category/sports/",
+    "key": "cat-sports"
+  },
+  {
+    "label": "Technology",
+    "url": "/category/technology/",
+    "key": "cat-technology"
+  },
+  {
+    "label": "Entertainment",
+    "url": "/category/entertainment/",
+    "key": "cat-entertainment"
+  },
   {
     "label": "More",
     "children": [
-      { "label": "All Articles", "url": "/blog/", "key": "blog" },
-      { "label": "Videos", "url": "/videos/", "key": "videos" },
-      { "label": "Services", "url": "/services/", "key": "services" }
+      {
+        "label": "Health",
+        "url": "/category/health/",
+        "key": "cat-health"
+      },
+      {
+        "label": "Security",
+        "url": "/category/security/",
+        "key": "cat-security"
+      },
+      {
+        "label": "Lifestyle",
+        "url": "/category/lifestyle/",
+        "key": "cat-lifestyle"
+      },
+      {
+        "label": "Others",
+        "url": "/category/others/",
+        "key": "cat-others"
+      },
+      {
+        "label": "All Articles",
+        "url": "/blog/",
+        "key": "blog"
+      },
+      {
+        "label": "Videos",
+        "url": "/videos/",
+        "key": "videos"
+      },
+      {
+        "label": "Services",
+        "url": "/services/",
+        "key": "services"
+      }
     ]
   }
 ]

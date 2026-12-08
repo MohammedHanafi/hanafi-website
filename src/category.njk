@@ -1,37 +1,73 @@
 ---
 layout: base.njk
 pageHeader: true
-permalink: "/category/{{ category | slugify }}/"
+categoryPage: true
 pagination:
-  data: categories
+  data: collections.categoryPages
   size: 1
-  alias: category
+  alias: catPage
+permalink: "{{ catPage.url }}"
 eleventyComputed:
-  title: "{{ category }}"
-  heading: "{{ category }}"
-  description: "Posts in the {{ category }} category on {{ site.name }}'s blog."
+  category: "{{ catPage.category }}"
+  title: "{{ catPage.category }}{% if catPage.number > 1 %} - Page {{ catPage.number }}{% endif %}"
+  heading: "{{ catPage.category }}"
+  description: "The latest {{ catPage.category }} articles from {{ site.brand }}.{% if catPage.number > 1 %} Page {{ catPage.number }}.{% endif %}"
   breadcrumbs:
     - label: "Home"
       href: "/"
-    - label: "Blog"
+    - label: "All Articles"
       href: "/blog/"
-    - label: "{{ category }}"
+    - label: "{{ catPage.category }}"
 ---
-{% from "macros.njk" import postCard %}
+{% from "macros.njk" import postCard, pager %}
             <!-- Category List Start -->
             <div class="container bg-white pt-4 pb-3">
                 <div class="row">
                     <div class="col-lg-8">
+                        {% if catPage.filters %}
+                        <form class="post-filter" aria-label="Filter {{ catPage.category }} articles">
+                            <div class="form-row">
+                                <div class="col-12 mb-2">
+                                    <label for="filterSearch" class="sr-only">Search {{ catPage.category }}</label>
+                                    <input type="search" id="filterSearch" class="form-control" placeholder="Search {{ catPage.category | lower }} articles" autocomplete="off">
+                                </div>
+                                {% if catPage.filters.countries | length %}
+                                <div class="col-sm-4 mb-2">
+                                    <label for="filterCountry" class="sr-only">Country</label>
+                                    <select id="filterCountry" class="form-control"><option value="">All countries</option>{% for c in catPage.filters.countries %}<option>{{ c }}</option>{% endfor %}</select>
+                                </div>
+                                {% endif %}
+                                {% if catPage.filters.levels | length %}
+                                <div class="col-sm-4 mb-2">
+                                    <label for="filterLevel" class="sr-only">Study level</label>
+                                    <select id="filterLevel" class="form-control"><option value="">All levels</option>{% for l in catPage.filters.levels %}<option>{{ l }}</option>{% endfor %}</select>
+                                </div>
+                                {% endif %}
+                                {% if catPage.filters.fundings | length %}
+                                <div class="col-sm-4 mb-2">
+                                    <label for="filterFunding" class="sr-only">Funding</label>
+                                    <select id="filterFunding" class="form-control"><option value="">Any funding</option>{% for f in catPage.filters.fundings %}<option>{{ f }}</option>{% endfor %}</select>
+                                </div>
+                                {% endif %}
+                            </div>
+                            <div class="custom-control custom-checkbox">
+                                <input type="checkbox" class="custom-control-input" id="filterOpen">
+                                <label class="custom-control-label" for="filterOpen">Open applications only</label>
+                            </div>
+                            <p id="filterCount" class="small text-muted mt-2 mb-3" aria-live="polite"></p>
+                        </form>
+                        <p id="filterNone" class="text-muted" hidden>No articles match your filters.</p>
+                        {% endif %}
                         <div class="row">
-                            {% set catPosts = collections.postsByCategory | postsInCategory(category) %}
-                            {% for post in catPosts %}
-                            <div class="col-md-6 mb-4 d-flex">{{ postCard(post, site) }}</div>
+                            {% for post in catPage.posts %}
+                            <div class="col-md-6 mb-4 d-flex post-item">{{ postCard(post, site) }}</div>
                             {% else %}
                             <div class="col-12">
-                                <p class="text-muted m-0">No articles published in {{ category }} yet. Check back soon.</p>
+                                <p class="text-muted m-0">No articles published in {{ catPage.category }} yet. Check back soon.</p>
                             </div>
                             {% endfor %}
                         </div>
+                        {{ pager(catPage) }}
                     </div>
                     <div class="col-lg-4">
                         {% include "sidebar.njk" %}

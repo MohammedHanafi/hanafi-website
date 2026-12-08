@@ -1,7 +1,7 @@
 [build]
-  # 1) shrink uploaded pictures  2) build the site  3) minify the CSS.
-  # Steps 1 and 3 are optional extras: if they fail, the site still builds without them.
-  command = "(python3 scripts/optimize.py images || true) && npm run build && (python3 scripts/optimize.py minify || true)"
+  # 1) shrink uploaded pictures  2) draw share pictures  3) build the site  4) minify the CSS.
+  # Steps 1, 2 and 4 are optional extras: if they fail, the site still builds without them.
+  command = "(python3 scripts/optimize.py images || true) && (python3 scripts/optimize.py share || true) && npm run build && (python3 scripts/optimize.py minify || true)"
   publish = "_site"
 
 [build.environment]
@@ -51,6 +51,29 @@
 [[redirects]]
   from = "/posts/harry-kane-wins-2026-*"
   to = "/posts/birmingham-business-school-scholarships-2027/"
+  status = 301
+
+# Four more articles whose addresses did not match their titles (or contained an apostrophe character).
+# They apply only after the article has been renamed, so they are safe to deploy early.
+[[redirects]]
+  from = "/posts/ges-cancels-basic-schools-mid-term-break-november-2026/"
+  to = "/posts/young-humanitarian-handbook-training-2026/"
+  status = 301
+
+[[redirects]]
+  from = "/posts/education-minister-to-meet-teacher-unions-over-arrears-of-28-000-teachers/"
+  to = "/posts/ges-november-16-teacher-promotion-arrears-payment/"
+  status = 301
+
+# The next two old addresses contain an apostrophe character, so they are matched by their first words.
+[[redirects]]
+  from = "/posts/breaking-michael-carrick-to-remain-in-charge-*"
+  to = "/posts/michael-carrick-man-united-chelsea-clash/"
+  status = 301
+
+[[redirects]]
+  from = "/posts/cagd-clarifies-payroll-validation-process-for-teachers*"
+  to = "/posts/cagd-clarifies-payroll-validation-process-teachers-promotions/"
   status = 301
 
 # Keep this last: anything else that does not exist shows the custom 404 page.

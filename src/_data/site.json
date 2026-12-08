@@ -1,6 +1,10 @@
 {
   "name": "Mohammed Hanafi",
   "brand": "Alks Systems",
+  "tagline": "Scholarships, education news and lesson notes",
+  "description": "Alks Systems brings you scholarship opportunities, education news and weekly lesson notes for students, teachers and parents, plus sports, politics and technology updates.",
+  "welcomeTitle": "Welcome to Alks Systems",
+  "welcomeText": "Scholarship opportunities, education news and weekly lesson notes for students, teachers and parents, plus the latest in sports, politics and technology.",
   "siteUrl": "https://alks-systems.netlify.app",
   "email": "hanafim58@gmail.com",
   "phone": "+233 243 131 945",

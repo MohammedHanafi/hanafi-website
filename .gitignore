@@ -3,3 +3,4 @@ _site/
 .cache/
 src/_data/imageWidths.json
 __pycache__/
+src/img/share/

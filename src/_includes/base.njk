@@ -5,22 +5,23 @@
 <html lang="en" data-ga-id="{{ site.googleAnalyticsId }}">
 <head>
     <meta charset="utf-8">
-    <title>{{ title }} | {{ site.name }}</title>
+    <title>{{ title }} | {{ site.brand }}</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <meta name="description" content="{{ description or excerpt }}">
+    <meta name="description" content="{{ description or excerpt or site.description }}">
     <meta name="author" content="{{ author or site.name }}">
     <meta name="theme-color" content="#2A4B7C">
     {% if hideFromSearch %}<meta name="robots" content="noindex">{% else %}<meta name="robots" content="index, follow, max-image-preview:large">{% endif %}
     {% if site.googleSiteVerification %}<meta name="google-site-verification" content="{{ site.googleSiteVerification }}">{% endif %}
     <meta property="og:type" content="{{ ogType or 'website' }}">
     <meta property="og:site_name" content="{{ site.brand }}">
-    <meta property="og:title" content="{{ title }} | {{ site.name }}">
-    <meta property="og:description" content="{{ description or excerpt }}">
+    <meta property="og:title" content="{{ title }} | {{ site.brand }}">
+    <meta property="og:description" content="{{ description or excerpt or site.description }}">
     <meta property="og:url" content="{{ site.siteUrl }}{{ page.url }}">
-    <meta property="og:image" content="{{ site.siteUrl }}{{ image or '/img/og-default.jpg' }}">
+    <meta property="og:image" content="{{ site.siteUrl }}{{ image or (page.fileSlug | shareImage) or '/img/og-default.jpg' }}">
     {% if ogType == 'article' %}<meta property="article:published_time" content="{{ date | isoDate }}">{% endif %}
     {% if ogType == 'article' and updated %}<meta property="article:modified_time" content="{{ updated | isoDate }}">{% endif %}
     <meta name="twitter:card" content="summary_large_image">
+    <link rel="alternate" type="application/rss+xml" title="{{ site.brand }}" href="/feed.xml">
     <link rel="canonical" href="{{ site.siteUrl }}{{ page.url }}">
 
     <!-- Cloudflare Web Analytics -->
@@ -82,7 +83,7 @@
     <div class="container p-0">
         <nav class="navbar navbar-expand-lg bg-secondary navbar-dark main-nav" aria-label="Main navigation">
             <a href="/" class="navbar-brand d-block d-lg-none">Menu</a>
-            <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+            <button type="button" class="navbar-toggler" data-nav-toggle aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
@@ -133,14 +134,60 @@
 {{ content | safe }}
     </main>
 
-    <div class="container py-4 bg-secondary text-center">
-        <p class="m-0 text-white">
-            &copy; <span class="js-year">2026</span> <a class="text-white font-weight-bold" href="/">{{ site.name }}</a>. All Rights Reserved. Designed by <a class="text-white font-weight-bold" href="https://alkssystems.com" target="_blank" rel="noopener">Alks-Systems</a>
-        </p>
-        <p class="m-0 mt-2 footer-links">
-            {% for link in quicklinks %}<a class="text-white" href="{{ link.url }}">{{ link.label }}</a><span class="text-white-50 px-2" aria-hidden="true">|</span>{% endfor %}<button type="button" class="footer-link-button" data-consent-open>Cookie settings</button>
-        </p>
-    </div>
+    <footer class="container site-footer bg-secondary text-white">
+        <div class="row px-3 pt-5 pb-2">
+            <div class="col-lg-4 mb-4">
+                <h2 class="footer-title">{{ site.brand }}</h2>
+                <p class="footer-text">{{ site.tagline }}.</p>
+                <p class="footer-label">Follow us</p>
+                <ul class="footer-social list-unstyled">
+                    <li><a href="{{ site.twitter }}" target="_blank" rel="noopener"><i class="fab fa-twitter" aria-hidden="true"></i> X (Twitter)</a></li>
+                    <li><a href="{{ site.facebook }}" target="_blank" rel="noopener"><i class="fab fa-facebook-f" aria-hidden="true"></i> Facebook</a></li>
+                    <li><a href="{{ site.instagram }}" target="_blank" rel="noopener"><i class="fab fa-instagram" aria-hidden="true"></i> Instagram</a></li>
+                    <li><a href="{{ site.youtube }}" target="_blank" rel="noopener"><i class="fab fa-youtube" aria-hidden="true"></i> YouTube</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-lg-2 mb-4">
+                <h2 class="footer-title">Categories</h2>
+                <ul class="footer-list list-unstyled">
+                    {% for cat in categories %}<li><a href="/category/{{ cat | slugify }}/">{{ cat }}</a></li>{% endfor %}
+                </ul>
+            </div>
+            <div class="col-6 col-lg-2 mb-4">
+                <h2 class="footer-title">Explore</h2>
+                <ul class="footer-list list-unstyled">
+                    <li><a href="/blog/">All Articles</a></li>
+                    <li><a href="/lesson-notes/">Lesson Notes</a></li>
+                    <li><a href="/videos/">Videos</a></li>
+                    <li><a href="/services/">Services</a></li>
+                    {% for link in quicklinks %}<li><a href="{{ link.url }}">{{ link.label }}</a></li>{% endfor %}
+                    <li><a href="/feed.xml">RSS feed</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-4 mb-4">
+                <h2 class="footer-title">Stay updated</h2>
+                <p class="footer-text">Get new scholarships and articles in your inbox.</p>
+                <form name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="js-form" data-invalid-message="Enter a valid email address." data-success-message="Thanks for subscribing!" novalidate>
+                    <input type="hidden" name="form-name" value="newsletter">
+                    <p hidden aria-hidden="true" class="d-none"><label>Leave this field empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+                    <div class="input-group">
+                        <input type="email" name="email" class="form-control" placeholder="Your email" aria-label="Your email" autocomplete="email" required>
+                        <div class="input-group-append">
+                            <button class="btn btn-primary" type="submit">Subscribe</button>
+                        </div>
+                    </div>
+                    <div class="form-feedback mt-2" aria-live="polite"></div>
+                </form>
+                <p class="footer-text mt-3 mb-0">Questions? <a href="/contact/">Contact us</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom text-center py-3">
+            <p class="m-0">&copy; <span class="js-year">2026</span> {{ site.brand }}. All rights reserved. Founded by {{ site.name }}.</p>
+            <p class="m-0 mt-2 footer-links">
+                {% for link in quicklinks %}<a href="{{ link.url }}">{{ link.label }}</a><span class="text-white-50 px-2" aria-hidden="true">|</span>{% endfor %}<button type="button" class="footer-link-button" data-consent-open>Cookie settings</button>
+            </p>
+        </div>
+    </footer>
 
     <!-- Cookie consent: Google Analytics only runs if the visitor accepts -->
     <div id="consent-banner" class="consent-banner" role="region" aria-label="Cookie consent" hidden>
@@ -158,17 +205,17 @@
 
     <a href="#" class="back-to-top" aria-label="Back to top"><i class="fa fa-angle-double-up" aria-hidden="true"></i></a>
 
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="/lib/easing/easing.min.js"></script>
     <script src="/js/main.js"></script>
     <script src="/js/consent.js"></script>
     <script src="/js/menu.js"></script>
-    {% if forms %}<script src="/js/forms.js"></script>{% endif %}
+    <script src="/js/forms.js"></script>
+    <script src="/js/chips.js"></script>
     {% if share %}<script src="/js/share.js"></script>{% endif %}
     {% if videosPage %}<script src="/js/videos.js"></script>{% endif %}
+    {% if servicesPage %}<script src="/js/services.js"></script>{% endif %}
     {% if notesPage %}<script src="/js/notes.js"></script>{% endif %}
     {% if searchPage %}<script src="/js/search.js"></script>{% endif %}
+    {% if categoryPage %}<script src="/js/filter.js"></script>{% endif %}
 
     <!-- Netlify Identity: only needed when you open an invite / confirmation / recovery link
          from an email (those land on a normal page, not /admin). For everyone else the widget

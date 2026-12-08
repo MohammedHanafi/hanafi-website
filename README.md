@@ -114,3 +114,28 @@ On the site, `/lesson-notes/` lists every term with buttons for the classes that
 - **Home page:** the newest article is the big featured story, the next two sit beside it, and every category that has articles gets its own block (newest story large, up to three small ones, and a View all link). The order of the blocks is the order in `src/_data/categories.json`.
 - **Sidebar** (home, Blog, category pages and articles): search, an About box and the six newest stories. Edit the About text in `src/_includes/sidebar.njk`.
 - **Search:** `/search/` searches article titles, categories and excerpts in the visitor's browser, using `/search-index.json`, which is rebuilt on every deploy. It is kept out of Google.
+
+## Scholarship details, sources and pictures (in the editor)
+
+- **Scholarship details** (collapsed box in each article): country, study level, funding, deadline and an official link. They show as small labels on the article and on the cards, the official link becomes an **Apply / Official link** button, and a deadline that has passed is marked **Closed** automatically. The **Scholarship** page gets a search box and filters (country, level, funding, open applications only) as soon as at least one scholarship has these details filled in.
+- **Sources**: for news articles, add the name and link of each source. They appear as a list at the end of the article. Fill in **Updated** (existing field) and "Updated on ..." shows next to the date.
+- **Cover image description**: a short description of the picture (used as the picture's alt text). Please fill it in for every cover picture.
+- **Picture file names**: upload pictures with a descriptive name, for example `young-humanitarian-handbook-training-2026.jpg`, not `images.jpeg` or `514668.jpg`.
+
+## Pages of articles, feed, share pictures
+
+- **All Articles** (`/blog/`) and each category show 12 articles per page with page numbers. The Scholarship category stays on one page so its filters search everything.
+- **Categories** are matched ignoring capital letters (POLITICS = Politics). A category that is not in `src/_data/categories.json` (for example Finance) has no page: change that article to one of your categories, or add the new category to that file, to the category list in `src/admin/config.yml`, and to `src/_data/menu.json`.
+- **RSS feed**: `/feed.xml` (the 20 newest articles).
+- **Share pictures**: an article without a cover picture gets a 1200 x 630 picture (title, category, logo) drawn during the build, so links shared on WhatsApp, Facebook and X show a proper preview. Articles with a cover picture use that picture.
+- **Content checks**: the Netlify deploy log lists, in plain English, articles with an unusual or very long web address, a very long title, a missing excerpt, a generic picture name, a missing picture description, or an unknown category. Look for lines starting with `Content check:`.
+
+## Changing an article's web address
+
+The file name in `src/posts/` is the article's address (`my-article.md` is `/posts/my-article/`). For an article that is already published:
+
+1. Rename the file in your project folder (and use only lowercase letters, numbers and hyphens).
+2. Add a redirect from the old address to the new one in `netlify.toml` (copy an existing block).
+3. `git add .`, `git commit`, `git push`. Old links keep working through the redirect.
+
+New articles get their address from the **URL slug** field; check it before the first publish, because it is permanent afterwards.

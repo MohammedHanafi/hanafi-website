@@ -5,7 +5,6 @@ module.exports = function (eleventyConfig) {
   // Static assets copied as-is into the built site
   eleventyConfig.addPassthroughCopy("src/css");
   eleventyConfig.addPassthroughCopy("src/js");
-  eleventyConfig.addPassthroughCopy("src/lib");
   eleventyConfig.addPassthroughCopy("src/img");
   eleventyConfig.addPassthroughCopy("src/downloads");
   fs.mkdirSync(path.join("src", "downloads"), { recursive: true }); // uploaded lesson notes live here
@@ -21,12 +20,105 @@ module.exports = function (eleventyConfig) {
   // Same posts, grouped by category. Categories follow the canonical order in
   // src/_data/categories.json (only categories that currently have posts are
   // shown); anything outside that list still works, just sorted alphabetically after.
+  // "POLITICS", "politics " and "Politics" are all the category "Politics". Unknown categories are
+  // tidied into "Title Case" so "HEALTH" and "Health" end up together.
+  function canonicalCategory(raw) {
+    const text = (raw || "").toString().trim().replace(/\s+/g, " ");
+    if (!text) return "Uncategorized";
+    const known = require("./src/_data/categories.json");
+    const hit = known.find(function (name) { return name.toLowerCase() === text.toLowerCase(); });
+    return hit || text.toLowerCase().replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+  }
+
+  // Plain-English warnings in the Netlify deploy log about things worth fixing in an article
+  function checkPosts(posts) {
+    const known = require("./src/_data/categories.json");
+    const GENERIC = /^(images?(-\d+-?)?|img[-_ ]?\d*|\d{4,}|screenshot.*|whatsapp-image.*|chatgpt-image.*|unnamed.*|download(-\d+)?|photo(-\d+)?|pxl[-_]?\d+.*|dsc[-_]?\d+.*)$/i;
+    posts.forEach(function (post) {
+      const d = post.data;
+      const slug = post.fileSlug || "";
+      const label = "\"" + (d.title || slug) + "\"";
+      if (/[^a-z0-9-]/.test(slug)) warnOnce("Content check: the web address of " + label + " has unusual characters (" + slug + "). Use only lowercase letters, numbers and hyphens.");
+      else if (slug.length > 70) warnOnce("Content check: the web address of " + label + " is very long (" + slug.length + " characters). Shorter is better.");
+      if ((d.title || "").length > 100) warnOnce("Content check: the title of " + label + " is over 100 characters and will be cut off in Google and on social media.");
+      if (!d.excerpt) warnOnce("Content check: " + label + " has no excerpt (it is used as the description in Google results).");
+      else if (d.excerpt.trim().toLowerCase() === (d.title || "").trim().toLowerCase()) warnOnce("Content check: the excerpt of " + label + " is the same as its title. Write a sentence that adds information.");
+      if (d.image) {
+        const name = path.basename(d.image).replace(/\.[^.]+$/, "");
+        if (GENERIC.test(name)) warnOnce("Content check: the cover picture of " + label + " has a generic file name (" + path.basename(d.image) + "). Upload it again with a descriptive name.");
+        if (!d.imageAlt) warnOnce("Content check: the cover picture of " + label + " has no description. Fill in \"Cover image description\".");
+      }
+      const wanted = (d.category || "").toString().trim();
+      if (wanted && !known.some(function (name) { return name.toLowerCase() === wanted.toLowerCase(); })) {
+        warnOnce("Content check: " + label + " is in the category \"" + wanted + "\", which is not in your list (" + known.join(", ") + "). It will not appear on a category page.");
+      } else if (wanted && !known.includes(wanted)) {
+        warnOnce("Content check: " + label + " has the category written as \"" + wanted + "\"; it is treated as the same as \"" + canonicalCategory(wanted) + "\".");
+      }
+    });
+  }
+
+  // ---- Pages of articles (12 per page) for /blog/ and each category -------------------------
+  // The Scholarship category stays on a single page so its filters can search every scholarship.
+  const PAGE_SIZE = 12;
+  const UNPAGED = ["scholarship"];
+  const LEVEL_ORDER = ["Undergraduate", "Masters", "PhD", "Postgraduate", "Diploma / Certificate", "Any level"];
+  const FUNDING_ORDER = ["Fully funded", "Partially funded", "Tuition waiver", "Varies"];
+
+  function slugText(text) {
+    return (text || "").toString().toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  }
+
+  // Splits a list of articles into numbered pages with their addresses (/base/, /base/page/2/, ...)
+  function makePages(extra, posts, size, base) {
+    const chunks = [];
+    for (let i = 0; i < posts.length; i += size) chunks.push(posts.slice(i, i + size));
+    if (!chunks.length) chunks.push([]);
+    const urls = chunks.map(function (_, i) { return i === 0 ? base : base + "page/" + (i + 1) + "/"; });
+    const pages = urls.map(function (url, i) { return { number: i + 1, url: url }; });
+    return chunks.map(function (items, i) {
+      return Object.assign({}, extra, {
+        number: i + 1,
+        total: chunks.length,
+        posts: items,
+        url: urls[i],
+        pages: pages,
+        prevUrl: i > 0 ? urls[i - 1] : "",
+        nextUrl: i < chunks.length - 1 ? urls[i + 1] : ""
+      });
+    });
+  }
+
+  eleventyConfig.addCollection("blogPages", function (collectionApi) {
+    const posts = collectionApi.getFilteredByGlob("src/posts/*.md").sort(function (a, b) { return b.date - a.date; });
+    return makePages({}, posts, PAGE_SIZE, "/blog/");
+  });
+
+  eleventyConfig.addCollection("categoryPages", function (collectionApi) {
+    const canonical = require("./src/_data/categories.json");
+    const posts = collectionApi.getFilteredByGlob("src/posts/*.md").sort(function (a, b) { return b.date - a.date; });
+    let all = [];
+    canonical.forEach(function (category) {
+      const mine = posts.filter(function (post) { return canonicalCategory(post.data.category) === category; });
+      const slug = slugText(category);
+      // choices for the filter boxes, only when some article in this category has scholarship details
+      const info = mine.map(function (post) { return post.data.scholarship || {}; });
+      const countries = Array.from(new Set(info.map(function (i) { return (i.country || "").trim(); }).filter(Boolean))).sort(function (a, b) { return a.localeCompare(b); });
+      const levels = LEVEL_ORDER.filter(function (l) { return info.some(function (i) { return i.level === l; }); });
+      const fundings = FUNDING_ORDER.filter(function (f) { return info.some(function (i) { return i.funding === f; }); });
+      const filters = (countries.length || levels.length || fundings.length) ? { countries: countries, levels: levels, fundings: fundings } : null;
+      const size = UNPAGED.includes(slug) ? Math.max(mine.length, 1) : PAGE_SIZE;
+      all = all.concat(makePages({ category: category, slug: slug, filters: filters }, mine, size, "/category/" + slug + "/"));
+    });
+    return all;
+  });
+
   eleventyConfig.addCollection("postsByCategory", function (collectionApi) {
     const canonical = require("./src/_data/categories.json");
     const posts = collectionApi.getFilteredByGlob("src/posts/*.md").sort((a, b) => b.date - a.date);
     const groups = {};
+    checkPosts(posts);
     posts.forEach(function (post) {
-      const category = post.data.category || "Uncategorized";
+      const category = canonicalCategory(post.data.category);
       if (!groups[category]) groups[category] = [];
       groups[category].push(post);
     });
@@ -219,6 +311,17 @@ module.exports = function (eleventyConfig) {
 
   eleventyConfig.addFilter("isoDate", function (date) {
     return new Date(date).toISOString();
+  });
+
+  // Date in the format RSS readers expect, e.g. "Sun, 29 Nov 2026 00:00:00 GMT"
+  eleventyConfig.addFilter("rssDate", function (date) {
+    return new Date(date).toUTCString();
+  });
+
+  // Address of the picture made for an article that has no cover picture (see scripts/optimize.py share)
+  eleventyConfig.addFilter("shareImage", function (slug) {
+    if (!slug || typeof slug !== "string" || /[^A-Za-z0-9_-]/.test(slug)) return "";
+    return fs.existsSync(path.join("src", "img", "share", slug + ".jpg")) ? "/img/share/" + slug + ".jpg" : "";
   });
 
   // First N items of a list (used to show the latest few posts on the home page)

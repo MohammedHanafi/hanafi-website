@@ -41,8 +41,9 @@ collections:
         name: "category"
         widget: "select"
         default: "Education"
-        options: ["Education", "Politics", "Sports", "Technology", "Entertainment", "Scholarship"]
+        options: ["Education", "Politics", "Sports", "Technology", "Entertainment", "Scholarship", "Health", "Security", "Lifestyle", "Others"]
       - { label: "Cover image", name: "image", widget: "image", required: false, hint: "Optional. If left empty, the icon below is shown instead." }
+      - { label: "Cover image description", name: "imageAlt", widget: "string", required: false, hint: "A short description of the picture, for people who cannot see it and for Google Images. For example: Students at a graduation ceremony." }
       - { label: "Video (optional)", name: "video", widget: "string", required: false, hint: "Optional. Paste a YouTube video link (e.g. https://www.youtube.com/watch?v=xxxxxxxxxxx or a youtu.be link) to embed it near the top of the article." }
       - label: "Icon"
         name: "icon"
@@ -56,6 +57,36 @@ collections:
           - { label: "Chalkboard", value: "fa-chalkboard-teacher" }
       - { label: "Excerpt", name: "excerpt", widget: "text", hint: "1-2 sentences shown on the blog list and used as the page description." }
       - { label: "Tags", name: "tags", widget: "list", default: [] }
+      - label: "Scholarship details"
+        name: "scholarship"
+        widget: "object"
+        required: false
+        collapsed: true
+        hint: "Only for scholarship articles. These appear as small labels on the article and the cards, and can be used to filter the Scholarship page."
+        fields:
+          - { label: "Country", name: "country", widget: "string", required: false, hint: "Where you would study. For example: United Kingdom" }
+          - { label: "Study level", name: "level", widget: "select", required: false, options: ["Undergraduate", "Masters", "PhD", "Postgraduate", "Diploma / Certificate", "Any level"] }
+          - { label: "Funding", name: "funding", widget: "select", required: false, options: ["Fully funded", "Partially funded", "Tuition waiver", "Varies"] }
+          - { label: "Application deadline", name: "deadline", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: false }
+          - label: "Official application link"
+            name: "applyUrl"
+            widget: "string"
+            required: false
+            pattern: ['^https://.+', "The link must start with https://"]
+            hint: "Adds an Apply / Official link button. Paste the link from the official website."
+      - label: "Sources"
+        name: "sources"
+        widget: "list"
+        required: false
+        collapsed: true
+        summary: "{{fields.label}}"
+        hint: "For news articles: where the information came from. Each one appears as a link at the end of the article."
+        fields:
+          - { label: "Name", name: "label", widget: "string", hint: "For example: Ghana Education Service" }
+          - label: "Link"
+            name: "url"
+            widget: "string"
+            pattern: ['^https://.+', "The link must start with https://"]
       - { label: "Body", name: "body", widget: "markdown" }
 
   - name: "notes"

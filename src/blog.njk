@@ -1,30 +1,34 @@
 ---
 layout: base.njk
-title: Blog
-description: "Articles by Mohammed Hanafi on education, inspiration and the state of Ghana's education system."
 active: blog
 pageHeader: true
-heading: "My blog"
-permalink: "/blog/"
+heading: "All Articles"
+pagination:
+  data: collections.blogPages
+  size: 1
+  alias: blogPage
+permalink: "{{ blogPage.url }}"
 breadcrumbs:
   - label: "Home"
     href: "/"
-  - label: "My blog"
----{% from "macros.njk" import postCard %}
+  - label: "All Articles"
+eleventyComputed:
+  title: "All Articles{% if blogPage.number > 1 %} - Page {{ blogPage.number }}{% endif %}"
+  description: "Every article from {{ site.brand }}, newest first.{% if blogPage.number > 1 %} Page {{ blogPage.number }}.{% endif %}"
+---
+{% from "macros.njk" import postCard, pager %}
             <!-- Blog List Start -->
             <div class="container bg-white pt-4 pb-3">
                 <div class="row">
                     <div class="col-lg-8">
-                        {% for group in collections.postsByCategory %}
-                        <h2 class="h4 font-weight-bold mb-4{% if not loop.first %} mt-3{% endif %}">{{ group.category }}</h2>
                         <div class="row">
-                            {% for post in group.posts %}
-                            <div class="col-md-6 mb-4 d-flex">{{ postCard(post, site) }}</div>
+                            {% for post in blogPage.posts %}
+                            <div class="col-md-6 mb-4 d-flex post-item">{{ postCard(post, site) }}</div>
+                            {% else %}
+                            <div class="col-12"><p class="text-muted m-0">No articles yet. Check back soon.</p></div>
                             {% endfor %}
                         </div>
-                        {% else %}
-                        <p class="text-muted m-0">No articles yet. Check back soon.</p>
-                        {% endfor %}
+                        {{ pager(blogPage) }}
                     </div>
                     <div class="col-lg-4">
                         {% include "sidebar.njk" %}
